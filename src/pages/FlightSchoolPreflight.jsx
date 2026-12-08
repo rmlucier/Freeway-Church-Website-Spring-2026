@@ -234,7 +234,8 @@ function StepBody({ step, state, update }) {
               onChange={(e) => update({ profile: { ...state.profile, email: e.target.value } })}
             />
             <p className="fs-small" style={{ marginTop: 8 }}>
-              We only use this to send your private results link.
+              We only use this to send your private results link.{' '}
+              <Link to="/privacy">Privacy</Link>
             </p>
           </div>
         </div>

@@ -5,9 +5,15 @@ const sections = [
   {
     title: 'Flight School',
     body: [
-      'When you finish, we save the name you enter and the time you finished, so our pastors can see who has completed it. We keep that until you ask us to remove it.',
-      'If you enter an email, we use it to send your results link when email sending is turned on. We do not save the address itself. We keep a one-way code made from it to limit repeat emails, and clear it after about a day as later finishes come in.',
-      'Your answers and scores stay in your own browser and in the results link. Anyone you give that link to can see them.',
+      'When you finish, we save the name you enter and the time you finished, so our pastors can see who has completed it. We keep that until you ask us to remove it. It is stored with Supabase, our database provider.',
+      'If you enter an email, we use it only to send your results link. We do not save the address on our side. We keep a one-way code made from it to limit repeat emails, and clear it after about a day. The email is sent through Resend, our email service, which keeps a record of sent messages (including the address and the link) for a limited time under its own privacy policy.',
+      'Your answers and scores stay in your own browser and in the results link. The link also holds any names you entered of people who helped you. To email it, the link passes through our server once and is not saved. Anyone you give that link to can see what is in it.',
+    ],
+  },
+  {
+    title: 'Pride Check',
+    body: [
+      'Your answers stay in your own browser and in your results link. Nothing from the Pride Check is sent to us.',
     ],
   },
   {
@@ -17,10 +23,28 @@ const sections = [
     ],
   },
   {
+    title: 'Cookies and your browser',
+    body: [
+      'This site does not set cookies. Flight School and the Pride Check save your progress in your browser’s local storage so you can pick up where you left off. Clearing your browser data removes it.',
+    ],
+  },
+  {
     title: 'Other services',
     body: [
-      'Vercel hosts this site, keeps standard server logs, and counts page visits and speed without cookies. Fonts, maps and videos come from Google and YouTube, which receive your IP address when they load.',
-      'We do not sell your information or use advertising trackers.',
+      'Vercel hosts this site, keeps standard server logs, and counts page visits and speed without cookies. Fonts and maps come from Google, which receives your IP address when they load, and the embedded map may set Google’s own cookies. Videos load from YouTube’s privacy-enhanced player only after you press play.',
+      'We do not sell or share your information for advertising, and we do not use advertising trackers. Because we do not track you across other sites, Do Not Track and Global Privacy Control signals do not change anything here.',
+    ],
+  },
+  {
+    title: 'Children',
+    body: [
+      'This site is not meant for children under 13, and we do not knowingly collect their information. Kids check-in happens in person and on Church Center. If you think a child under 13 has entered information here, email us and we will delete it.',
+    ],
+  },
+  {
+    title: 'Changes',
+    body: [
+      'If we change how we handle information, we will update this page and the date below.',
     ],
   },
 ];
@@ -49,7 +73,8 @@ export default function Privacy() {
           <section>
             <h2 className="font-display font-black uppercase text-2xl mb-4">Your information</h2>
             <p className="text-fc-cream/80 text-lg leading-relaxed mb-4">
-              To see or remove anything we have saved about you, email us:
+              To see, correct or remove anything we have saved about you, email us. Freeway
+              Church, 28900 B Dr N, Albion, MI 49224.
             </p>
             <MailLink
               showAddress
@@ -58,7 +83,7 @@ export default function Privacy() {
             >
               Email Us
             </MailLink>
-            <p className="text-fc-cream/80 mt-10">Last updated: November 2026.</p>
+            <p className="text-fc-cream/80 mt-10">Last updated: December 8, 2026.</p>
           </section>
         </div>
       </div>
