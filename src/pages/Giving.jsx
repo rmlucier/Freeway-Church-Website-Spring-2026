@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO.jsx';
 import MailLink from '../components/MailLink.jsx';
+// YEAR-END MATCH: remove with src/components/YearEndMatch.jsx after Dec 31, 2026
+import YearEndMatch, { YearEndMatchHeroButton } from '../components/YearEndMatch.jsx';
 
 // 2025 Budget allocation — from Business Meeting 2025
 const budget = [
@@ -122,10 +124,13 @@ export default function Giving() {
               <a href="#how-it-works" className="btn-outline">
                 How It Works
               </a>
+              <YearEndMatchHeroButton />
             </div>
           </motion.div>
         </div>
       </section>
+
+      <YearEndMatch />
 
       {/* How it works — Tithing vs Kingdom Builders */}
       <section id="how-it-works" className="py-24 md:py-32 bg-fc-black-soft border-t border-fc-cream/10">
