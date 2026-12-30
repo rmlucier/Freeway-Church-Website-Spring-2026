@@ -193,7 +193,7 @@ export default function Academy() {
       <SEO
         path="/academy"
         title="FreeWay Leadership Academy"
-        description="A Christ-centered leadership program for kids at Freeway Church — helping children discover who God created them to be, grow in character, and learn to lead others well. For 1st–6th grade, with a hands-on track for pre-K & Kindergarten. Wednesdays, dinner at 5:30pm, program 6:30–8:00pm."
+        description="A Christ-centered leadership program for kids at Freeway Church — helping children discover who God created them to be, grow in character, and learn to lead others well. For 1st–6th grade, with a hands-on track for pre-K & Kindergarten. Wednesdays, 6:00–7:30pm, February 3 – March 24, 2027."
       />
 
       {/* Hero — logo on a light card + tagline */}
@@ -287,7 +287,13 @@ export default function Academy() {
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-fc-gold" />
                   <span className="font-display uppercase tracking-widest2 text-sm md:text-base text-fc-cream/85">
-                    Wednesdays &middot; 6:30–8:00pm &middot; Dinner at 5:30
+                    Wednesdays &middot; Feb 3–Mar 24
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 rounded-full bg-fc-gold" />
+                  <span className="font-display uppercase tracking-widest2 text-sm md:text-base text-fc-cream/85">
+                    6:00–7:30pm
                   </span>
                 </div>
               </motion.div>
@@ -362,6 +368,24 @@ export default function Academy() {
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
             className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"
           >
+            {/* Featured — the first cohort with their certificates */}
+            <motion.div
+              variants={{ hidden: {}, show: {} }}
+              className="relative col-span-2 md:col-span-3 aspect-[16/9] overflow-hidden border border-fc-cream/10"
+            >
+              <img
+                src="/images/academy-cohort.jpg"
+                alt="The first FreeWay Leadership Academy cohort holding their graduation certificates"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+                loading="lazy"
+              />
+              <motion.div
+                aria-hidden="true"
+                variants={curtain}
+                className="absolute inset-0 origin-top bg-fc-black"
+              />
+            </motion.div>
+
             {[
               { src: '/images/academy-group.jpg', alt: 'Academy students worshipping with hands raised outdoors' },
               { src: '/images/academy-play.jpg', alt: 'A student building at a hands-on activity table' },
@@ -587,11 +611,10 @@ export default function Academy() {
                 When We Meet
               </h3>
               <p className="text-fc-cream/75 leading-relaxed">
-                We meet on <strong className="text-fc-cream">Wednesdays</strong>.{' '}
-                <strong className="text-fc-cream">Dinner &amp; hangout</strong> starts at{' '}
-                <strong className="text-fc-cream">5:30pm</strong>. The Academy runs{' '}
-                <strong className="text-fc-cream">6:30–8:00pm</strong> — come early, eat
-                together, and settle in.
+                The next session runs{' '}
+                <strong className="text-fc-cream">Wednesdays, February 3 – March 24, 2027</strong>,
+                from <strong className="text-fc-cream">6:00–7:30pm</strong> at{' '}
+                <strong className="text-fc-cream">Freeway Church</strong> in Albion.
               </p>
             </motion.div>
           </motion.div>
