@@ -102,8 +102,7 @@ async function main() {
       .filter(Boolean)
       .join('\n    ');
     // Only the home page shows the hero image, so only it should preload it.
-    // WONDER: while the Christmas slider is up, its own image is preloaded instead.
-    const showsHero = page.route === '/' && !html.includes('wonder-slider');
+    const showsHero = page.route === '/';
     const base = showsHero ? template : template.replace(HERO_PRELOAD, '');
     const out = base.replace(HEAD_MARK, head).replace(HTML_MARK, html);
 

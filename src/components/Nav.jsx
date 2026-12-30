@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { useWonder, WonderNavPill } from '../wonder/index.js'; // WONDER
 
 // Top bar: what visitors and regulars need most. Keep this list short.
 const links = [
@@ -14,7 +13,7 @@ const links = [
 const moreLinks = [
   { label: 'Beliefs', to: '/beliefs' },
   { label: 'Coaching', to: '/#coaching' },
-  { label: 'Academy', to: '/academy' },
+  { label: 'Flight School', to: '/flight-school' },
 ];
 
 export default function Nav() {
@@ -25,7 +24,6 @@ export default function Nav() {
   const moreButtonRef = useRef(null);
   const location = useLocation();
   const onHome = location.pathname === '/';
-  const wonder = useWonder(); // WONDER
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -62,10 +60,10 @@ export default function Nav() {
   const linkClass =
     'font-display uppercase tracking-widest2 text-sm text-fc-cream/80 hover:text-fc-teal transition-colors whitespace-nowrap';
   const mobileLinkClass = 'font-display uppercase tracking-widest2 text-lg';
-  // Flight School campaign tab. Yellow is the Flight School accent, so the tab
-  // stands out while the campaign runs. Remove this tab when the campaign ends.
-  const flightSchoolClass =
-    'font-display uppercase tracking-widest2 text-[#FFD23F] hover:text-[#FF9A2E] transition-colors whitespace-nowrap';
+  // Academy feature tab. Gold is the Academy accent, so the tab stands out in
+  // the top bar. Move Academy back under "More" when it's no longer a priority.
+  const academyClass =
+    'font-display uppercase tracking-widest2 text-fc-gold-soft hover:text-fc-cream transition-colors whitespace-nowrap';
 
   return (
     <header
@@ -92,8 +90,8 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <Link to="/flight-school" className={`${flightSchoolClass} text-sm`}>
-            Flight School
+          <Link to="/academy" className={`${academyClass} text-sm`}>
+            Academy
           </Link>
           <div
             ref={moreRef}
@@ -141,7 +139,6 @@ export default function Nav() {
               ))}
             </div>
           </div>
-          {wonder && <WonderNavPill />}
           <Link to="/giving" className="btn-primary">
             Give
           </Link>
@@ -174,8 +171,8 @@ export default function Nav() {
                   {l.label}
                 </Link>
               ))}
-              <Link to="/flight-school" className={`${flightSchoolClass} text-lg`}>
-                Flight School
+              <Link to="/academy" className={`${academyClass} text-lg`}>
+                Academy
               </Link>
               {moreLinks.map((l) => (
                 <Link
@@ -187,7 +184,6 @@ export default function Nav() {
                   {l.label}
                 </Link>
               ))}
-              {wonder && <WonderNavPill className="self-start" />}
               <Link to="/giving" className="btn-primary self-start">
                 Give
               </Link>
